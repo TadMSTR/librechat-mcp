@@ -22,7 +22,7 @@ updates:
       interval: "weekly"
     # Explicit, and sized to this repo: one PR per runtime package (fastmcp, httpx,
     # structlog) plus one per group below. At the default cap Dependabot does not queue the
-    # next bump, it silently holds it back (vikunja#932, #937). Re-count when a package is
+    # next bump, it silently holds it back (vikunja#932, vikunja#937). Re-count when a package is
     # added.
     open-pull-requests-limit: 5
     # By name, not `dependency-type: development`: that type does not match packages in
@@ -63,7 +63,7 @@ updates:
     # workflow adds an action.
     open-pull-requests-limit: 9
     # codeql-action is a monorepo. init, analyze and upload-sarif must move to the same SHA
-    # together, or CodeQL aborts with a `neutral` conclusion (vikunja#930, #936).
+    # together, or CodeQL aborts with a `neutral` conclusion (vikunja#930, vikunja#936).
     #
     # The group is repeated for security updates ON PURPOSE. A group without `applies-to`
     # covers version updates only, so a single group leaves the security channel able to
