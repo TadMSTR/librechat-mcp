@@ -5,6 +5,10 @@ on:
     branches: [main]
     tags: ["v*"]
 
+# Least privilege at the top level; the job below adds packages: write to push to GHCR.
+permissions:
+  contents: read
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
@@ -17,10 +21,19 @@ jobs:
       packages: write
 
     steps:
-      - uses: actions/checkout@v4
+      # Every action pinned by commit SHA. This job holds `packages: write`, so a moved tag
+      # would run with push rights to the published image. Each SHA is the one the other
+      # workflows here already use (one SHA per action, so Dependabot moves them together):
+      # build-push-action is ci.yml's v7.3.0, which already builds this Dockerfile on every
+      # PR; login-action and metadata-action are used only here, at their newest v3/v5.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          # No token left in .git/config. Nothing after checkout uses git, and .git/ is
+          # in .dockerignore, so this only removes the token from the runner.
+          persist-credentials: false
 
       - name: Log in to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -28,7 +41,7 @@ jobs:
 
       - name: Extract metadata
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
@@ -37,7 +50,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
         with:
           context: .
           push: true
