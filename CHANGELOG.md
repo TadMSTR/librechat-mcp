@@ -1,5 +1,43 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Repository security controls.** CI and repository metadata only; nothing in the
+  image or the server changes.
+  - **Secret scanning (repo standard B14).** `.github/workflows/secret-scan.yml` runs
+    gitleaks 8.30.1 (pinned by version and SHA-256) over full history, every branch, tag
+    and PR head, on push to `main`, on every pull request and weekly, with
+    `--log-opts="--all --full-history -m --text"`. A finding exits 42 and fails the job;
+    any other non-zero exit is reported as a scanner error, not a clean result.
+    `tests/check_gitleaks_gate.py` runs first and proves the gate can fail: it checks the
+    scan step and `.gitleaks.toml` against the shapes it knows, then plants synthetic
+    credentials in throwaway copies and requires each to be found and the real tree to
+    scan clean. Copied from agent-bus `38d5a31`, with no repo-specific plants. Known
+    limits, unchanged: Git LFS content is outside the scan, the workflow check outside the
+    scan step is a text check, and gitleaks' default path allowlist skips images and PDFs.
+  - **`.gitleaks.toml`**: `[extend] useDefault = true` and nothing else.
+  - **CodeQL** (`codeql.yml`, Python and Actions, `security-and-quality`) and **OSSF
+    Scorecard** (`scorecard.yml`, results published), each on push, pull request (CodeQL)
+    and weekly.
+  - **Dependabot** (`.github/dependabot.yml`): `pip`, `docker` and `github-actions`, each
+    with an explicit open-PR limit and majors ignored; OpenTelemetry and dev tools grouped
+    by name; codeql-action's subpaths grouped for version and security updates.
+  - **`.github/CODEOWNERS`**: `* @TadMSTR`.
+  - **`.gitignore`**: `*.key` and `*.pem` (repo standard B6).
+
+### Changed
+
+- **`docker-publish.yml`'s four actions are pinned by commit SHA** (repo standard B12),
+  each to the newest release inside its current major: checkout v4.4.0, login-action
+  v3.7.0, metadata-action v5.10.0, build-push-action v6.19.2. This is the job that holds
+  `packages: write`.
+- **Top-level `permissions: contents: read`** in `ci.yml` and `docker-publish.yml`
+  (repo standard F6). The publish job keeps its own `packages: write`.
+- **Coverage floor raised from 90 to 98**, with the measurement it came from (98.24% on
+  2026-12-24, Python 3.11, 3.12 and 3.13) recorded above `fail_under` in pyproject.toml.
+
 ## [0.3.0] — 2026-09-05
 
 Fleet management: `librechat-mcp` goes from 6 agent-CRUD tools to 22, covering MCP

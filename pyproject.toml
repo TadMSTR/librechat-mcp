@@ -63,7 +63,11 @@ source = ["librechat_mcp"]
 omit = ["tests/*"]
 
 [tool.coverage.report]
-fail_under = 90
+# Coverage floor. Measured 98.24% on 2026-12-24 (337 tests, Python 3.11, 3.12 and 3.13,
+# `pytest --cov=librechat_mcp` after `pip install ".[dev,otel]"` as ci.yml's test job runs
+# it); the floor is that total rounded down, raised from 90. Raise it when coverage rises.
+# Lower it only with a dated reason in this block.
+fail_under = 98
 show_missing = true
 
 [tool.ruff]
