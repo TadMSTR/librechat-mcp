@@ -29,10 +29,15 @@
 
 ### Changed
 
-- **`docker-publish.yml`'s four actions are pinned by commit SHA** (repo standard B12),
-  each to the newest release inside its current major: checkout v4.4.0, login-action
-  v3.7.0, metadata-action v5.10.0, build-push-action v6.19.2. This is the job that holds
-  `packages: write`.
+- **`docker-publish.yml`'s four actions are pinned by commit SHA** (repo standard B12).
+  This is the job that holds `packages: write`. Each action has one SHA across the repo's
+  workflows, so Dependabot moves every copy together: checkout v4.3.1 and
+  build-push-action v7.3.0 are the SHAs `ci.yml` already uses (build-push moves from the
+  `@v6` tag to v7, which `ci.yml` already builds this Dockerfile with), and login-action
+  v3.7.0 and metadata-action v5.10.0, used only here, are the newest inside their current
+  major. Its checkout sets `persist-credentials: false`.
+- The new workflows use the same checkout (v4.3.1) and setup-python (v5.6.0) SHAs as the
+  existing ones.
 - **Top-level `permissions: contents: read`** in `ci.yml` and `docker-publish.yml`
   (repo standard F6). The publish job keeps its own `packages: write`.
 - **Coverage floor raised from 90 to 98**, with the measurement it came from (98.24% on
