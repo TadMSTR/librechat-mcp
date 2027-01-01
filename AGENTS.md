@@ -10,7 +10,7 @@ plus a capability lookup used when composing new agents.
 
 ## Tools
 
-22, listed with their parameters in README.md. Agents: `list_agents`, `get_agent`,
+22, listed with their parameters in docs/tools.md. Agents: `list_agents`, `get_agent`,
 `create_agent`, `update_agent`, `delete_agent`, `ensure_agent`, `duplicate_agent`,
 `list_agent_versions`, `revert_agent`. Access control: `get_agent_permissions`,
 `share_agent`, `search_principals`, `get_resource_access_roles`,

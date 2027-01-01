@@ -29,6 +29,21 @@
 
 ### Changed
 
+- **docs: README rewritten to the repo README standard.** The README is now a short landing
+  page (what it is, features, quickstart, required configuration). The tool reference,
+  the full environment-variable table, deployment, observability and the LibreChat API
+  pitfalls moved unchanged into `docs/` (`index.md`, `tools.md`, `configuration.md`,
+  `deployment.md`, `observability.md`, `troubleshooting.md`). Two corrections on the way:
+  the docs named image `0.2.0` where the current release is `0.3.0`, and described a stdio
+  mode the server has never had (streamable HTTP is its only transport). Adds a
+  `docs-lint` workflow (markdownlint and an offline lychee link check) and
+  `.markdownlint-cli2.yaml`; Dependabot's `github-actions` limit rises from 9 to 11 for the
+  two new actions. The test that pins the tool table to the registered tools now reads
+  `docs/tools.md`, where the table moved.
+- **docs: the Quickstart passes secrets by name.** The admin password is read without echo, and
+  both secrets go to `docker run` as `-e NAME`, so neither shows in `ps` or shell history. The
+  example `LIBRECHAT_URL` is `https://`, with a note on when plain `http://` is safe.
+
 - **`docker-publish.yml`'s four actions are pinned by commit SHA** (repo standard B12).
   This is the job that holds `packages: write`. Each action has one SHA across the repo's
   workflows, so Dependabot moves every copy together: checkout v4.3.1 and
