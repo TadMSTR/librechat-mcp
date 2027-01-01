@@ -40,6 +40,9 @@
   `.markdownlint-cli2.yaml`; Dependabot's `github-actions` limit rises from 9 to 11 for the
   two new actions. The test that pins the tool table to the registered tools now reads
   `docs/tools.md`, where the table moved.
+- **docs: the Quickstart passes secrets by name.** The admin password is read without echo, and
+  both secrets go to `docker run` as `-e NAME`, so neither shows in `ps` or shell history. The
+  example `LIBRECHAT_URL` is `https://`, with a note on when plain `http://` is safe.
 
 - **`docker-publish.yml`'s four actions are pinned by commit SHA** (repo standard B12).
   This is the job that holds `packages: write`. Each action has one SHA across the repo's
