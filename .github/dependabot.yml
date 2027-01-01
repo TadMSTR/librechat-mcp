@@ -55,13 +55,14 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    # Explicit, and sized to this repo: 9 distinct actions across .github/workflows/
+    # Explicit, and sized to this repo: 11 distinct actions across .github/workflows/
     # (2026-12-24: checkout, setup-python, upload-artifact, setup-buildx-action,
-    # build-push-action, login-action, metadata-action, codeql-action, scorecard-action),
+    # build-push-action, login-action, metadata-action, codeql-action, scorecard-action;
+    # 2027-01-01, docs-lint.yml: markdownlint-cli2-action, lychee-action),
     # with codeql-action's init, analyze and upload-sarif counted once because they are
     # grouped below. That is the most open PRs this ecosystem can need. Re-count when a
     # workflow adds an action.
-    open-pull-requests-limit: 9
+    open-pull-requests-limit: 11
     # codeql-action is a monorepo. init, analyze and upload-sarif must move to the same SHA
     # together, or CodeQL aborts with a `neutral` conclusion (vikunja#930, vikunja#936).
     #

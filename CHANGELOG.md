@@ -29,6 +29,17 @@
 
 ### Changed
 
+- **docs: README rewritten to the repo README standard.** The README is now a short landing
+  page (what it is, features, quickstart, required configuration). The tool reference,
+  the full environment-variable table, deployment, observability and the LibreChat API
+  pitfalls moved unchanged into `docs/` (`index.md`, `tools.md`, `configuration.md`,
+  `deployment.md`, `observability.md`, `troubleshooting.md`). Two corrections on the way:
+  the docs named image `0.2.0` where the current release is `0.3.0`, and described a stdio
+  mode the server has never had (streamable HTTP is its only transport). Adds a
+  `docs-lint` workflow (markdownlint and an offline lychee link check) and
+  `.markdownlint-cli2.yaml`; Dependabot's `github-actions` limit rises from 9 to 11 for the
+  two new actions.
+
 - **`docker-publish.yml`'s four actions are pinned by commit SHA** (repo standard B12).
   This is the job that holds `packages: write`. Each action has one SHA across the repo's
   workflows, so Dependabot moves every copy together: checkout v4.3.1 and
