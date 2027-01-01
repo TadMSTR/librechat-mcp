@@ -169,3 +169,7 @@ async def test_the_docs_tool_table_matches_what_is_registered():
     assert f"{len(registered)} tools in three groups" in tools_doc, (
         "docs/tools.md's headline count disagrees with the registration"
     )
+    readme = (pathlib.Path(__file__).resolve().parent.parent / "README.md").read_text()
+    assert re.search(rf"^- {len(registered)} tools across ", readme, re.MULTILINE), (
+        "the README's tool count disagrees with the registration"
+    )
