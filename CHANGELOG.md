@@ -38,7 +38,8 @@
   mode the server has never had (streamable HTTP is its only transport). Adds a
   `docs-lint` workflow (markdownlint and an offline lychee link check) and
   `.markdownlint-cli2.yaml`; Dependabot's `github-actions` limit rises from 9 to 11 for the
-  two new actions.
+  two new actions. The test that pins the tool table to the registered tools now reads
+  `docs/tools.md`, where the table moved.
 
 - **`docker-publish.yml`'s four actions are pinned by commit SHA** (repo standard B12).
   This is the job that holds `packages: write`. Each action has one SHA across the repo's
