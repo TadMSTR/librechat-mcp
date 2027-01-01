@@ -29,16 +29,22 @@ another agent, rather than clicking through the Agent Builder.
 ## Quickstart
 
 ```bash
-TOKEN=$(python3 -c 'import secrets; print(secrets.token_hex(32))'); echo "$TOKEN"
+read -rsp 'LibreChat admin password: ' LIBRECHAT_ADMIN_PASSWORD; echo
+LIBRECHAT_MCP_API_TOKEN=$(python3 -c 'import secrets; print(secrets.token_hex(32))')
+export LIBRECHAT_ADMIN_PASSWORD LIBRECHAT_MCP_API_TOKEN
 docker run --rm -p 127.0.0.1:8496:8496 \
-  -e LIBRECHAT_URL=http://<your-hostname>:3080 \
-  -e LIBRECHAT_ADMIN_EMAIL=admin@example.com -e LIBRECHAT_ADMIN_PASSWORD=secret \
-  -e LIBRECHAT_MCP_API_TOKEN="$TOKEN" \
+  -e LIBRECHAT_URL=https://<your-librechat-host> \
+  -e LIBRECHAT_ADMIN_EMAIL=admin@example.com \
+  -e LIBRECHAT_ADMIN_PASSWORD -e LIBRECHAT_MCP_API_TOKEN \
   ghcr.io/tadmstr/librechat-mcp:0.3.0
 ```
 
+The secrets are passed by name, so they stay out of `ps` and your shell history. The admin
+login and its JWT cross the `LIBRECHAT_URL` connection: use `https://`, or a plain `http://`
+URL only when LibreChat is on the same host or Docker network.
+
 Then point an MCP client at `http://127.0.0.1:8496/mcp` with
-`Authorization: Bearer $TOKEN`. To run it as a sidecar next to LibreChat, use the hardened
+`Authorization: Bearer $LIBRECHAT_MCP_API_TOKEN`. To run it as a sidecar next to LibreChat, use the hardened
 service block in [`deploy/docker-compose.librechat-mcp.yml`](deploy/docker-compose.librechat-mcp.yml);
 [Deployment](docs/deployment.md) covers that, installing from source, and PM2.
 
